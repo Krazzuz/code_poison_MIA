@@ -1,1 +1,45 @@
-data/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Datasets (downloaded by the scripts)
+/data/
+
+# Models and training output
+*.pth
+*.pth.tar
+*.pkl
+*.npy
+/checkpoint/
+/results_full_run/
+/smoke-pack/
+
+# SLURM output
+/logs/
+/logs_full_run/
+slurm-*.out
+
+# Results: only the plots are kept
+/mia-demo/results_smoke_test/
+/mia-demo/results_full_run/logs/
+/mia-demo/results_full_run/shadows-*/
+/mia-demo/results_full_run/targets/
+/mia-demo/results_full_run/plots/*.txt
+*.log
+
+# LaTeX (slides and report)
+/mia-demo/presentation/
+/mia-demo/final_report/
+wissensch_Redlichkeit*.pdf
+
+# Measurement data
+*.csv
