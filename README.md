@@ -21,9 +21,9 @@ and the secret synthetic queries reveal almost every training member.
 | **Standard MI**, normal queries, no shadow models ⁴ | 0.06 % | 0.03 % | ≈ 0 % ⁵ |
 | **Stealthy MI**, synthetic queries, no shadow models ⁴ | – | **97.85 %** | 99.10 % ¹ |
 
-MI values are the true positive rate (TPR) at 0.1 % false positive rate (FPR).<sub>
+MI values are the true positive rate (TPR) at 0.1 % false positive rate (FPR).
 
-
+<sub>
 ¹ Paper, Table I, WRN-28-2, the same model as here (clean accuracy = poisoned accuracy + drop).<br>
 ² LiRA, online variant, calibrated with 128 shadow models per setting.<br>
 ³ Paper, Fig. 8, WRN-28-10. The paper reports LiRA only for this larger model, so these values are not directly comparable.<br>
@@ -278,11 +278,7 @@ The attack uses the original `lira-score.py` and `lira-plot.py`, unchanged. Both
 (laptop environment, see [Environment](#environment)).
 
 `lira-score.py` computes the LiRA score of every sample from the saved model outputs and writes it next to them as
-`*_score.npy`. It only p
-<sub>
-¹ Paper, Table I, WRN-28-2, the same model as here (clean accuracy = poisoned accuracy + drop).<br>
-² LiRA, online variant, calibrated with 128 shadow models per setting.<br>
-rints the test accuracy of each model. Run it once per folder:
+`*_score.npy`. It only prints the test accuracy of each model. Run it once per folder:
 
 ```bash
 R=mia-demo/results_full_run
@@ -332,10 +328,6 @@ presentation plots into this one script, so only one command is needed.
 
 The demo runs membership inference live on a few images, which takes a few seconds. It shows that:
 
-<sub>
-¹ Paper, Table I, WRN-28-2, the same model as here (clean accuracy = poisoned accuracy + drop).<br>
-² LiRA, online variant, calibrated with 128 shadow models per setting.<br>
-
 - the poisoned model recognises images from its training set as members, while being more than 95 % sure about their
   synthetic sample $x^*$ (`IN/`, all 10 detected)
 - images it has never seen are non-members, and so are training images in which a single pixel was changed
@@ -360,11 +352,7 @@ The demo loads a target model from `mia-demo/models/` *(download)* and tests eve
 To add your own images:
 
 - PNG, exactly 32 × 32 pixels, saved without loss
-- the file name starts w
-<sub>
-¹ Paper, Table I, WRN-28-2, the same model as here (clean accuracy = poisoned accuracy + drop).<br>
-² LiRA, online variant, calibrated with 128 shadow models per setting.<br>
-ith the CIFAR-10 class, followed by `_`, for example `cat_21551.png`.
+- the file name starts with the CIFAR-10 class, followed by `_`, for example `cat_21551.png`.
   Classes: `airplane`, `automobile`, `bird`, `cat`, `deer`, `dog`, `frog`, `horse`, `ship`, `truck`
 - put `modified` in the name if the image was changed, for example `cat_21551_modified.png`
 
